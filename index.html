@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rischiatutto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SETUP VIEW ===== -->
+<div id="view-setup" class="view">
+  <header class="app-header">
+    <div class="logo">Rischia<span>tutto</span></div>
+    <div class="header-right">
+      <span class="header-badge">CONFIGURAZIONE</span>
+      <button id="btn-theme-setup" class="btn-icon" title="Cambia tema">◐</button>
+    </div>
+  </header>
+
+  <main class="setup-main">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="board">Tabellone</button>
+      <button class="tab-btn" data-tab="players">Giocatori</button>
+    </div>
+
+    <!-- Tab: Board -->
+    <div id="tab-board" class="tab-panel active">
+      <div class="bar">
+        <div>
+          <div class="section-title">Categorie e domande</div>
+          <div class="section-sub">Clicca su una cella per aggiungere la domanda e la risposta</div>
+        </div>
+        <button id="btn-add-cat" class="btn-secondary">+ Categoria</button>
+      </div>
+      <div id="setup-grid" class="setup-grid"></div>
+    </div>
+
+    <!-- Tab: Players -->
+    <div id="tab-players" class="tab-panel">
+      <div class="bar">
+        <div>
+          <div class="section-title">Giocatori</div>
+          <div class="section-sub">Aggiungi i partecipanti al gioco</div>
+        </div>
+        <button id="btn-add-player" class="btn-secondary">+ Giocatore</button>
+      </div>
+      <div id="players-setup-list" class="players-setup-list"></div>
+    </div>
+
+    <div class="setup-footer">
+      <button id="btn-start" class="btn-primary">Inizia il gioco →</button>
+    </div>
+  </main>
+</div>
+
+<!-- ===== GAME VIEW ===== -->
+<div id="view-game" class="view">
+  <header class="app-header">
+    <div class="logo">Rischia<span>tutto</span></div>
+    <div class="header-right">
+      <button id="btn-back" class="btn-icon-text">← Modifica</button>
+      <button id="btn-reset" class="btn-icon-text">↺ Ricomincia</button>
+      <button id="btn-theme-game" class="btn-icon" title="Cambia tema">◐</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div id="game-board" class="game-board"></div>
+
+    <div class="players-bar">
+      <div class="players-bar-label">Punteggi</div>
+      <div id="players-list" class="players-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== QUESTION MODAL ===== -->
+<div id="question-modal" class="modal-overlay hidden">
+  <div class="modal-box qmodal">
+    <div class="qmodal-header">
+      <div class="qmodal-badges">
+        <span id="modal-cat-badge" class="cat-badge">Categoria</span>
+        <span id="modal-pts-badge" class="pts-badge">10 pt</span>
+      </div>
+      <button id="btn-close-modal" class="btn-icon close-btn">×</button>
+    </div>
+
+    <div class="qmodal-question">
+      <div id="modal-question-text" class="question-text"></div>
+    </div>
+
+    <div id="modal-answer-section" class="qmodal-answer">
+      <div class="answer-label">RISPOSTA</div>
+      <div id="modal-answer-text" class="answer-text"></div>
+    </div>
+
+    <div class="qmodal-footer">
+      <button id="btn-show-answer" class="btn-secondary">Mostra risposta</button>
+      <div id="modal-players" class="modal-players-row"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDIT MODAL ===== -->
+<div id="edit-modal" class="modal-overlay hidden">
+  <div class="modal-box emodal">
+    <div class="emodal-header">
+      <div id="edit-modal-title" class="emodal-title">Modifica domanda</div>
+      <button id="btn-close-edit" class="btn-icon close-btn">×</button>
+    </div>
+    <div class="edit-form">
+      <div class="form-group">
+        <label class="form-label">Domanda</label>
+        <textarea id="edit-q" class="form-input form-ta" rows="4" placeholder="Scrivi la domanda..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Risposta</label>
+        <textarea id="edit-a" class="form-input form-ta" rows="3" placeholder="Scrivi la risposta... (Ctrl+Enter per salvare)"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="btn-cancel-edit" class="btn-reset">Annulla</button>
+      <button id="btn-save-edit" class="btn-submit">Salva</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

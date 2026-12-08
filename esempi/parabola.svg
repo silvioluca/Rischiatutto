@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" font-family="Arial, Helvetica, sans-serif">
+  <!-- terreno -->
+  <path d="M16 190H392" stroke="#545e72" stroke-width="3" stroke-linecap="round"/>
+  <!-- traiettoria -->
+  <path d="M40 190Q200-10 360 190" fill="none" stroke="#E63E62" stroke-width="4" stroke-dasharray="11 8" stroke-linecap="round"/>
+  <!-- angolo di lancio -->
+  <path d="M80 190A40 40 0 0 0 68.300 161.700" fill="none" stroke="#1d2433" stroke-width="2.500"/>
+  <text x="88" y="176" font-size="17" fill="#1d2433">45°</text>
+  <!-- velocità iniziale -->
+  <path d="M40 190L98 132" stroke="#3D7EFF" stroke-width="4.500" stroke-linecap="round"/>
+  <path d="M108 122L88 128L102 142Z" fill="#3D7EFF"/>
+  <text x="112" y="122" font-size="22" font-style="italic" fill="#3D7EFF">v<tspan font-size="14" dy="5">0</tspan></text>
+  <!-- proiettile -->
+  <circle cx="40" cy="190" r="10" fill="#1d2433"/>
+  <!-- gittata -->
+  <path d="M40 214H360" stroke="#12A594" stroke-width="2.500"/>
+  <path d="M40 206V222M360 206V222" stroke="#12A594" stroke-width="2.500" stroke-linecap="round"/>
+  <path d="M41 214L53 208V220ZM359 214L347 208V220Z" fill="#12A594"/>
+  <rect x="186" y="200" width="28" height="28" rx="6" fill="#fff"/>
+  <text x="200" y="221" font-size="22" font-style="italic" text-anchor="middle" fill="#12A594">R</text>
+</svg>

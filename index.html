@@ -1,133 +1,456 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rischiatutto</title>
+  <title>Rischiatutto!</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="latex.js"></script>
+  <script defer src="importer.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
 
-<!-- ===== SETUP VIEW ===== -->
-<div id="view-setup" class="view">
-  <header class="app-header">
-    <div class="logo">Rischia<span>tutto</span></div>
-    <div class="header-right">
-      <span class="header-badge">CONFIGURAZIONE</span>
-      <button id="btn-theme-setup" class="btn-icon" title="Cambia tema">◐</button>
+<!-- simboli della slot machine: data-fit li porta tutti allo stesso ingombro (lato maggiore 62) e centro (32, 32) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sym-cherry" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-3.77 -5.13) scale(1.136)">
+      <path d="M21 42C22 27 31 16 46 9M43 43C41 30 42 19 46 9" fill="none" stroke="#2f7d32" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 9C36 3 26 5 21 12c10 6 19 4 25-3z" fill="#3fae49"/>
+      <circle cx="20" cy="46" r="12" fill="#e0283f"/><circle cx="43" cy="48" r="12" fill="#c81e36"/>
+      <path d="M13 44a8 8 0 0 1 6-6M36 46a8 8 0 0 1 6-6" fill="none" stroke="#ffb3bd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="sym-lemon" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-9.16 -9.16) scale(1.286)">
+      <g transform="rotate(-38 32 32)">
+        <path d="M3 32c5-2 6-8 11-13 10-10 26-10 36 0 5 5 6 11 11 13-5 2-6 8-11 13-10 10-26 10-36 0-5-5-6-11-11-13z" fill="#ffd52e" stroke="#d99a00" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M17 27c4-6 9-8 15-8" fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="sym-melon" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-1.63 0.16) scale(1.051)">
+      <path d="M32 5L60 47A50 50 0 0 1 4 47z" fill="#2c8f43" stroke="#2c8f43" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 5L57 42.500A45 45 0 0 1 7 42.500z" fill="#d9f5c4"/>
+      <path d="M32 5L54.500 38.800A41 41 0 0 1 9.500 38.800z" fill="#f0485f"/>
+      <g fill="#3a1218"><ellipse cx="32" cy="20" rx="2" ry="3.200"/><ellipse cx="26" cy="30" rx="2" ry="3.200"/><ellipse cx="38" cy="30" rx="2" ry="3.200"/><ellipse cx="20" cy="39" rx="2" ry="3.200"/><ellipse cx="32" cy="40" rx="2" ry="3.200"/><ellipse cx="44" cy="39" rx="2" ry="3.200"/></g>
+    </g>
+  </symbol>
+  <symbol id="sym-bell" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-3.75 -3.47) scale(1.117)">
+      <circle cx="32" cy="53" r="6.500" fill="#b87900"/>
+      <circle cx="32" cy="9" r="5" fill="#d99a00"/>
+      <path d="M32 10c-12 0-16 9-17 20-1 9-4 13-8 17v3h50v-3c-4-4-7-8-8-17-1-11-5-20-17-20z" fill="#ffc21f" stroke="#c98a00" stroke-width="2.500" stroke-linejoin="round"/>
+      <path d="M23 34c0-8 1-13 5-16" fill="none" stroke="#fff0b3" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="sym-gem" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-2.21 -3.28) scale(1.069)">
+      <path d="M17 7h30l13 17-28 35L4 24z" fill="#45b8f5"/>
+      <path d="M17 7l6 17 9-17 9 17 6-17z" fill="#a8e2ff"/>
+      <path d="M23 24h18l-9 35z" fill="#7fd0fb"/>
+      <path d="M17 7h30l13 17-28 35L4 24zM4 24h56M23 24l9 35 9-35M17 7l6 17 9-17 9 17 6-17" fill="none" stroke="#14699e" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <symbol id="sym-bar" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-0.52 -0.52) scale(1.016)">
+      <rect x="3" y="8" width="58" height="48" rx="9" fill="#14161c" stroke="#e0a800" stroke-width="3"/>
+      <path d="M11 17h42M11 47h42" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/>
+      <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#fff">BAR</text>
+    </g>
+  </symbol>
+  <symbol id="sym-seven" viewBox="0 0 64 64">
+    <g data-fit transform="translate(-7.05 -7.05) scale(1.202)">
+      <path d="M11 8h43v12C43 30 37 42 36 57H20c1-14 7-26 17-35H22v6H11z" fill="#e0283f" stroke="#8f0f22" stroke-width="2.500" stroke-linejoin="round"/>
+      <path d="M16 13h32" stroke="#ff9aa8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===================== TABELLONE ===================== -->
+<div class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="Rischiatutto">
+      <span class="brand-dice" aria-hidden="true">🎲</span>
+      <span class="brand-word">Rischia<span>tutto</span>!</span>
     </div>
+    <div id="board-title" class="board-title" hidden></div>
+    <nav class="toolbar">
+      <div class="mode-switch">
+        <button id="btn-mode" class="tbtn" title="Cambia modalità di gioco" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu" aria-label="Cambia modalità di gioco"><span id="btn-mode-icon" aria-hidden="true">🎯</span><span id="btn-mode-label" class="tbtn-label">Tabellone</span><span class="tbtn-label mode-caret" aria-hidden="true"></span></button>
+        <div id="mode-menu" class="mode-menu" role="menu" aria-label="Modalità di gioco" hidden></div>
+      </div>
+      <button id="btn-import" class="tbtn" title="Importa o modifica gli esercizi"><span aria-hidden="true">📥</span><span class="tbtn-label">Esercizi</span></button>
+      <button id="btn-players" class="tbtn" title="Modifica i giocatori"><span aria-hidden="true">👥</span><span class="tbtn-label">Giocatori</span></button>
+      <button id="btn-new" class="tbtn" title="Nuova partita"><span aria-hidden="true">🔄</span><span class="tbtn-label">Nuova partita</span></button>
+      <button id="btn-settings" class="tbtn" title="Impostazioni" aria-label="Impostazioni"><span aria-hidden="true">⚙️</span><span class="tbtn-label">Impostazioni</span></button>
+      <button id="btn-fullscreen" class="tbtn tbtn-icon" title="Schermo intero" aria-label="Schermo intero">⛶</button>
+    </nav>
   </header>
 
-  <main class="setup-main">
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="board">Tabellone</button>
-      <button class="tab-btn" data-tab="players">Giocatori</button>
-    </div>
+  <main class="play">
+   <div class="board-wrap">
+    <div id="board" class="board"></div>
 
-    <!-- Tab: Board -->
-    <div id="tab-board" class="tab-panel active">
-      <div class="bar">
-        <div>
-          <div class="section-title">Categorie e domande</div>
-          <div class="section-sub">Clicca su una cella per aggiungere la domanda e la risposta</div>
+    <div id="wheel-view" class="wheel-view" hidden>
+      <div class="wheel-area">
+        <div id="wheel-stage" class="wheel-stage">
+          <svg id="wheel-svg" class="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true">
+            <circle class="wheel-rim" r="99"></circle>
+            <g id="wheel-rot"></g>
+            <circle class="wheel-hub-ring" r="27"></circle>
+            <g id="wheel-bulbs"></g>
+          </svg>
+          <div id="wheel-pointer" class="wheel-pointer" aria-hidden="true">
+            <svg viewBox="-2 -8 44 63"><path d="M20 52 L5 20 A17 17 0 1 1 35 20 Z"></path><circle cx="20" cy="15" r="5"></circle></svg>
+          </div>
+          <button id="wheel-hub" class="wheel-hub" aria-label="Gira la ruota">GIRA!</button>
         </div>
-        <button id="btn-add-cat" class="btn-secondary">+ Categoria</button>
       </div>
-      <div id="setup-grid" class="setup-grid"></div>
     </div>
 
-    <!-- Tab: Players -->
-    <div id="tab-players" class="tab-panel">
-      <div class="bar">
-        <div>
-          <div class="section-title">Giocatori</div>
-          <div class="section-sub">Aggiungi i partecipanti al gioco</div>
+    <div id="slot-view" class="slot-view" hidden>
+      <div class="slot-stage">
+        <div class="slot">
+          <div class="slot-body">
+            <div id="slot-display" class="slot-display" role="status"></div>
+            <div class="slot-heads" aria-hidden="true"><span>Categoria</span><span>Punti</span><span>Indizio</span></div>
+            <div id="slot-window" class="slot-window" aria-hidden="true">
+              <div class="slot-reel"><div id="reel-0" class="slot-strip"></div></div>
+              <div class="slot-reel"><div id="reel-1" class="slot-strip"></div></div>
+              <div class="slot-reel"><div id="reel-2" class="slot-strip"></div></div>
+            </div>
+          </div>
+          <button id="slot-lever" class="slot-lever" aria-label="Tira la leva" title="Tira la leva">
+            <span class="lever-mount"></span><span class="lever-arm"></span><span class="lever-knob"></span>
+          </button>
         </div>
-        <button id="btn-add-player" class="btn-secondary">+ Giocatore</button>
       </div>
-      <div id="players-setup-list" class="players-setup-list"></div>
     </div>
 
-    <div class="setup-footer">
-      <button id="btn-start" class="btn-primary">Inizia il gioco →</button>
+    <div id="draw-empty" class="draw-empty" hidden>
+      <div class="draw-empty-emoji" aria-hidden="true">🎲</div>
+      <p id="draw-empty-text">Tutte le domande sono state giocate!</p>
     </div>
+   </div>
+
+   <aside class="side">
+    <div id="draw-side" class="draw-side" hidden>
+      <button id="draw-spin" class="btn-3d btn-brand draw-spin"></button>
+      <div class="draw-progress">
+        <div id="draw-count" class="draw-count"></div>
+        <div class="draw-bar"><span id="draw-bar"></span></div>
+      </div>
+      <div id="draw-legend" class="draw-legend"></div>
+    </div>
+
+    <section class="answers" aria-labelledby="answers-title">
+      <div class="answers-head">
+        <h2 id="answers-title">Risposte</h2>
+        <span id="answers-count" class="answers-count"></span>
+      </div>
+      <div id="answers-body" class="answers-body"></div>
+      <button id="btn-ranking" class="btn-3d btn-sun answers-ranking" hidden>Vedi la classifica</button>
+    </section>
+   </aside>
   </main>
+
+  <footer class="scorebar">
+    <div id="scores" class="scores"></div>
+  </footer>
 </div>
 
-<!-- ===== GAME VIEW ===== -->
-<div id="view-game" class="view">
-  <header class="app-header">
-    <div class="logo">Rischia<span>tutto</span></div>
-    <div class="header-right">
-      <button id="btn-back" class="btn-icon-text">← Modifica</button>
-      <button id="btn-reset" class="btn-icon-text">↺ Ricomincia</button>
-      <button id="btn-theme-game" class="btn-icon" title="Cambia tema">◐</button>
-    </div>
-  </header>
+<!-- ===================== MODALE GIOCATORI ===================== -->
+<div id="players-modal" class="overlay" hidden>
+  <div class="dialog dialog-players" role="dialog" aria-modal="true" aria-labelledby="players-title">
+    <button id="players-close" class="dialog-x" aria-label="Chiudi">✕</button>
 
-  <main class="game-main">
-    <div id="game-board" class="game-board"></div>
+    <!-- passo 1: modalità -->
+    <section id="step-mode" class="pm-step">
+      <div class="players-hero" aria-hidden="true">
+        <span>🎲</span>
+      </div>
+      <h1 class="dialog-title">Come giochiamo?</h1>
+      <p class="dialog-sub">Gli esercizi sono gli stessi: cambia solo il modo in cui vengono scelti.</p>
+      <div class="mode-cards">
+        <button class="mode-card" data-mode="board">
+          <span class="mode-art mode-art--board" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="mode-name">Tabellone</span>
+          <span class="mode-desc">Il Rischiatutto classico: scegli tu categoria e punteggio.</span>
+        </button>
+        <button class="mode-card" data-mode="wheel">
+          <span class="mode-art mode-art--wheel" aria-hidden="true"><i></i></span>
+          <span class="mode-name">Ruota</span>
+          <span class="mode-desc">Gira la ruota: è la sorte a scegliere la domanda.</span>
+        </button>
+        <button class="mode-card" data-mode="slot">
+          <span class="mode-art mode-art--slot" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><use href="#sym-cherry"></use></svg><svg viewBox="0 0 64 64"><use href="#sym-seven"></use></svg><svg viewBox="0 0 64 64"><use href="#sym-bell"></use></svg>
+          </span>
+          <span class="mode-name">Slot machine</span>
+          <span class="mode-desc">I rulli scelgono categoria e punti. Con tre simboli uguali c'è un indizio.</span>
+        </button>
+      </div>
+      <div class="dialog-actions">
+        <button id="btn-resume" class="btn-soft" hidden>▶ Riprendi la partita</button>
+      </div>
+    </section>
 
-    <div class="players-bar">
-      <div class="players-bar-label">Punteggi</div>
-      <div id="players-list" class="players-list"></div>
-    </div>
-  </main>
+    <!-- passo 2: giocatori -->
+    <section id="step-players" class="pm-step" hidden>
+      <div class="mode-chip-row">
+        <button id="btn-mode-back" class="mode-chip" title="Cambia modalità">← <span id="mode-chip-label"></span></button>
+      </div>
+      <h1 id="players-title" class="dialog-title">Chi gioca?</h1>
+      <p class="dialog-sub">Scrivi i nomi dei giocatori (o delle squadre). Tocca l'animaletto per cambiarlo!</p>
+
+      <div id="player-rows" class="player-rows"></div>
+      <button id="btn-add-player" class="btn-dashed">＋ Aggiungi giocatore</button>
+
+      <div class="deck-card">
+        <div id="deck-summary" class="deck-summary"></div>
+        <button id="btn-deck-import" class="btn-soft">📥 Cambia esercizi</button>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="btn-play" class="btn-3d btn-brand">Si gioca! 🚀</button>
+      </div>
+    </section>
+  </div>
 </div>
 
-<!-- ===== QUESTION MODAL ===== -->
-<div id="question-modal" class="modal-overlay hidden">
-  <div class="modal-box qmodal">
-    <div class="qmodal-header">
-      <div class="qmodal-badges">
-        <span id="modal-cat-badge" class="cat-badge">Categoria</span>
-        <span id="modal-pts-badge" class="pts-badge">10 pt</span>
+<!-- ===================== MODALE ESERCIZIO ===================== -->
+<div id="question-modal" class="overlay" hidden>
+  <div class="dialog dialog-q" role="dialog" aria-modal="true" aria-labelledby="q-cat">
+    <div class="q-head">
+      <span id="q-cat" class="q-cat"></span>
+      <span id="q-pts" class="q-pts"></span>
+      <button id="q-close" class="dialog-x q-x" aria-label="Torna al gioco">✕</button>
+    </div>
+    <div class="q-body">
+      <div id="q-text" class="tex q-text"></div>
+      <div id="q-hint" class="q-hint" hidden>
+        <div class="q-hint-label">Indizio</div>
+        <div id="q-hint-text" class="tex"></div>
       </div>
-      <button id="btn-close-modal" class="btn-icon close-btn">×</button>
+      <div id="q-answer" class="q-answer" hidden>
+        <div class="q-answer-label">✅ Soluzione</div>
+        <div id="q-answer-text" class="tex"></div>
+      </div>
     </div>
-
-    <div class="qmodal-question">
-      <div id="modal-question-text" class="question-text"></div>
-    </div>
-
-    <div id="modal-answer-section" class="qmodal-answer">
-      <div class="answer-label">RISPOSTA</div>
-      <div id="modal-answer-text" class="answer-text"></div>
-    </div>
-
-    <div class="qmodal-footer">
-      <button id="btn-show-answer" class="btn-secondary">Mostra risposta</button>
-      <div id="modal-players" class="modal-players-row"></div>
+    <div class="q-foot">
+      <button id="q-reveal" class="btn-3d btn-sun">Mostra la soluzione</button>
+      <div class="q-answerers">
+        <div id="q-who" class="q-who">Chi ha risposto?</div>
+        <div id="q-risk" class="q-risk" hidden></div>
+        <div id="q-players" class="q-players"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ===== EDIT MODAL ===== -->
-<div id="edit-modal" class="modal-overlay hidden">
-  <div class="modal-box emodal">
-    <div class="emodal-header">
-      <div id="edit-modal-title" class="emodal-title">Modifica domanda</div>
-      <button id="btn-close-edit" class="btn-icon close-btn">×</button>
+<!-- ===================== MODALE IMPORT ===================== -->
+<div id="import-modal" class="overlay" hidden>
+  <div class="dialog dialog-import" role="dialog" aria-modal="true" aria-labelledby="imp-title">
+    <div class="imp-head">
+      <h2 id="imp-title" class="dialog-title sm">📥 Importa gli esercizi</h2>
+      <button id="imp-close" class="dialog-x" aria-label="Chiudi">✕</button>
     </div>
-    <div class="edit-form">
-      <div class="form-group">
-        <label class="form-label">Domanda</label>
-        <textarea id="edit-q" class="form-input form-ta" rows="4" placeholder="Scrivi la domanda..."></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Risposta</label>
-        <textarea id="edit-a" class="form-input form-ta" rows="3" placeholder="Scrivi la risposta... (Ctrl+Enter per salvare)"></textarea>
-      </div>
+
+    <div class="imp-body">
+      <section class="imp-left">
+        <label id="imp-drop" class="dropzone">
+          <input id="imp-file" type="file" accept=".txt,.tex,.md,.json,.csv,.tsv,image/*" multiple hidden>
+          <span class="dropzone-emoji" aria-hidden="true">📄</span>
+          <span class="dropzone-text"><b>Trascina qui il file</b> oppure <u>sceglilo dal computer</u></span>
+          <span class="dropzone-hint">.txt / .tex (LaTeX) · .json · .csv · anche insieme alle immagini</span>
+          <span id="imp-file-name" class="dropzone-file"></span>
+        </label>
+
+        <div class="imp-textbar">
+          <span>…oppure incolla / scrivi qui:</span>
+          <span class="imp-textbar-actions">
+            <button id="imp-add-image" class="btn-link">🖼 Inserisci immagine</button>
+            <input id="imp-image-file" type="file" accept="image/*" multiple hidden>
+            <button id="imp-edit-current" class="btn-link">✏️ Modifica il tabellone attuale</button>
+          </span>
+        </div>
+        <textarea id="imp-text" class="imp-text" spellcheck="false" placeholder="# Derivate&#10;## 10&#10;Calcola la derivata di $f(x) = x^3$.&#10;???&#10;Usa la regola delle potenze.&#10;---&#10;$f'(x) = 3x^2$"></textarea>
+        <div id="imp-images" class="imp-images" hidden></div>
+
+        <details class="imp-help">
+          <summary>📖 Come preparare il file</summary>
+          <div class="imp-help-body">
+            <h3>Testo / LaTeX <small>(.txt, .tex — consigliato)</small></h3>
+<pre>Titolo del tabellone   <i>(facoltativo)</i>
+
+# Derivate
+## 10
+Calcola la derivata di $f(x)=x^3$.
+???
+Usa la regola delle potenze.
+---
+$f'(x)=3x^2$
+
+## RT
+Esercizio «Rischia tutto»…</pre>
+            <ul>
+              <li><code># nome</code> nuova categoria, <code>## punti</code> nuovo esercizio (numero o <code>RT</code>)</li>
+              <li><code>???</code> separa l'indizio per la slot machine (facoltativo)</li>
+              <li><code>---</code> separa la soluzione (facoltativa), le righe con <code>%</code> sono commenti</li>
+              <li>Immagini: incollale (Ctrl+V) o trascinale nel testo, oppure usa «Inserisci immagine». Nel testo diventano <code>\includegraphics{nome}</code>; con <code>[width=0.5\textwidth]</code> scegli la larghezza</li>
+              <li>In alternativa: <code>\categoria{…}</code>, <code>\domanda{10}</code>, <code>\indizio</code>, <code>\soluzione</code></li>
+            </ul>
+            <h3>JSON</h3>
+<pre>{ "titolo": "Analisi",
+  "categorie": [ { "nome": "Derivate", "colore": "#E63E62",
+    "domande": [ { "punti": 10,
+      "domanda": "Calcola $\\frac{1}{2}$",
+      "indizio": "…", "risposta": "…" } ] } ] }</pre>
+            <p>Nel JSON i backslash vanno raddoppiati: <code>\\frac</code>. Il .json scaricato dall'app contiene anche le immagini.</p>
+            <h3>CSV / Excel <small>(separatore ; o ,)</small></h3>
+<pre>categoria;punti;domanda;risposta;indizio
+Derivate;10;Calcola $(x^2)'$;$2x$;Scala l'esponente</pre>
+            <h3>LaTeX supportato</h3>
+            <p><code>$…$</code>, <code>$$…$$</code>, <code>\[…\]</code>, <code>align</code>, <code>cases</code>, <code>pmatrix</code>,
+              <code>itemize</code>, <code>enumerate[a)]</code>, <code>tabular</code>, <code>\textbf</code>, <code>\emph</code>, <code>\\</code>,
+              <code>\textcolor</code>, <code>\includegraphics{nome o https://…}</code>, e le macro <code>\R \N \sen \tg</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="imp-right">
+        <div id="imp-preview" class="imp-preview"></div>
+      </section>
     </div>
-    <div class="modal-actions">
-      <button id="btn-cancel-edit" class="btn-reset">Annulla</button>
-      <button id="btn-save-edit" class="btn-submit">Salva</button>
+
+    <div class="imp-foot">
+      <label id="imp-reset-row" class="imp-reset" hidden>
+        <input id="imp-reset" type="checkbox" checked>
+        Ricomincia la partita (azzera punti ed esercizi giocati)
+      </label>
+      <div class="imp-dl">
+        <span>⬇ Scarica il tabellone attuale:</span>
+        <button class="btn-chip" data-dl="txt">.txt</button>
+        <button class="btn-chip" data-dl="json">.json</button>
+        <button class="btn-chip" data-dl="csv">.csv</button>
+      </div>
+      <div class="imp-actions">
+        <button id="imp-cancel" class="btn-soft">Annulla</button>
+        <button id="imp-apply" class="btn-3d btn-brand sm" disabled>Usa questi esercizi ✓</button>
+      </div>
     </div>
   </div>
 </div>
 
-<script src="app.js"></script>
+<!-- ===================== MODALE SCHEDA GIOCATORE ===================== -->
+<div id="player-modal" class="overlay" hidden>
+  <div class="dialog dialog-player" role="dialog" aria-modal="true" aria-labelledby="pd-name">
+    <button id="pd-close" class="dialog-x" aria-label="Chiudi">✕</button>
+    <div id="pd-head" class="pd-head"></div>
+    <div id="pd-list" class="pd-list"></div>
+  </div>
+</div>
+
+<!-- ===================== MODALE BANCAROTTA ===================== -->
+<div id="bankrupt-modal" class="overlay" hidden>
+  <div class="dialog dialog-bankrupt" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <h2 id="bk-title" class="bk-title">BANCAROTTA</h2>
+    <p class="bk-sub">Chi ha girato la ruota? Perde tutti i punti che ha.</p>
+    <div id="bk-players" class="q-players"></div>
+    <div class="dialog-actions">
+      <button id="bk-none" class="btn-soft">Nessuno, si rigira</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODALE IMPOSTAZIONI ===================== -->
+<div id="settings-modal" class="overlay" hidden>
+  <div class="dialog dialog-settings" role="dialog" aria-modal="true" aria-labelledby="set-title">
+    <button id="set-close" class="dialog-x" aria-label="Chiudi">✕</button>
+    <h2 id="set-title" class="dialog-title sm">Impostazioni</h2>
+
+    <fieldset class="set-group">
+      <legend>Domande</legend>
+      <label class="set-row">
+        <span class="set-text"><b>Risposta multipla</b>
+          <small>Puoi indicare più giocatori per la stessa domanda e valutarli uno per uno. Nel Rischia tutto si può sempre.</small></span>
+        <input id="set-multi" class="switch" type="checkbox" role="switch">
+      </label>
+    </fieldset>
+
+    <fieldset class="set-group">
+      <legend>Ruota</legend>
+      <label class="set-row">
+        <span class="set-text"><b>Non fermarsi mai su BANCAROTTA</b>
+          <small>Lo spicchio nero resta sulla ruota, ma non può uscire.</small></span>
+        <input id="set-nobankrupt" class="switch" type="checkbox" role="switch">
+      </label>
+    </fieldset>
+
+    <fieldset class="set-group">
+      <legend>Slot machine</legend>
+      <label class="set-row">
+        <span class="set-text"><b>Probabilità dell'indizio (%)</b>
+          <small>Quanto spesso escono tre simboli uguali: 0 mai, 100 sempre.</small></span>
+        <input id="set-hint" class="set-num" type="number" min="0" max="100" step="5" inputmode="numeric">
+      </label>
+    </fieldset>
+
+    <fieldset class="set-group">
+      <legend>Rischia tutto</legend>
+      <label class="set-row">
+        <span class="set-text"><b>Punti persi se la risposta è sbagliata</b></span>
+        <input id="set-rtlose" class="set-num" type="number" min="0" step="5" inputmode="numeric">
+      </label>
+      <label class="set-row">
+        <span class="set-text"><b>Punti vinti se la risposta è corretta</b></span>
+        <input id="set-rtwin" class="set-num" type="number" min="0" step="5" inputmode="numeric">
+      </label>
+      <p class="set-note">Valgono per le risposte valutate da ora in poi. Le altre domande non fanno mai perdere punti.</p>
+    </fieldset>
+
+    <fieldset class="set-group">
+      <legend>Audio</legend>
+      <label class="set-row">
+        <span class="set-text"><b>Suoni</b></span>
+        <input id="set-sound" class="switch" type="checkbox" role="switch">
+      </label>
+    </fieldset>
+
+    <div class="dialog-actions">
+      <button id="set-done" class="btn-3d btn-brand sm">Fatto</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODALE VINCITORE ===================== -->
+<div id="win-modal" class="overlay" hidden>
+  <div class="dialog dialog-win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <h2 id="win-title" class="dialog-title"></h2>
+    <p id="win-sub" class="dialog-sub"></p>
+    <div id="win-podium" class="podium"></div>
+    <div id="win-rest" class="win-rest"></div>
+    <div class="dialog-actions">
+      <button id="win-close" class="btn-soft">Guarda il tabellone</button>
+      <button id="win-again" class="btn-3d btn-brand">🔄 Nuova partita</button>
+    </div>
+  </div>
+</div>
+
+<div id="img-zoom" class="img-zoom" hidden tabindex="-1" role="dialog" aria-label="Immagine ingrandita: clicca per chiudere"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
 </body>
 </html>
